@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://g189.com.au/sitemap.xml
