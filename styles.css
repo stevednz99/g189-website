@@ -262,3 +262,6 @@ p{margin:0 0 1em}
 .opt:not(.opt--main) p.opt__price{color:var(--amber)!important}
 @media (max-width:1100px){.opts--4{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.opts--4{grid-template-columns:1fr}}
+.modes--locs{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.modes--locs{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.modes--locs{grid-template-columns:1fr}}
