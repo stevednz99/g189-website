@@ -23,7 +23,7 @@
       f.name.setAttribute('aria-invalid',!n);f.email.setAttribute('aria-invalid',!emOk);
       if(!n||!emOk){err.hidden=false;ok.hidden=true;(n?f.email:f.name).focus();return}
       err.hidden=true;
-      var data={name:n,email:em,phone:f.phone.value,company:f.company.value,option:f.option.value,delivery:f.delivery.value,location:f.location.value,people:f.people.value,message:f.message.value,page:location.pathname};
+      var data={name:n,email:em,phone:f.phone.value,company:f.company.value,option:f.option.value,location:f.location.value,people:f.people.value,message:f.message.value,page:location.pathname};
       if(FORM_ENDPOINT){
         var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending...';
         fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
@@ -34,8 +34,8 @@
       mailto(data);
     });
     function mailto(d){
-      var body='Name: '+d.name+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nCompany: '+d.company+'\nCourse option: '+d.option+'\nDelivery: '+d.delivery+'\nLocation: '+d.location+'\nNumber of people: '+d.people+'\nPage: '+d.page+'\n\n'+d.message;
-      var href='mailto:info@g189.com.au?subject='+encodeURIComponent('G189 enquiry – '+d.option+' – '+d.delivery)+'&body='+encodeURIComponent(body);
+      var body='Name: '+d.name+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nCompany: '+d.company+'\nCourse option: '+d.option+'\nLocation: '+d.location+'\nNumber of people: '+d.people+'\nPage: '+d.page+'\n\n'+d.message;
+      var href='mailto:info@g189.com.au?subject='+encodeURIComponent('G189 enquiry – '+d.option)+'&body='+encodeURIComponent(body);
       ok.hidden=false;
       try{window.top.location.href=href}catch(x){window.location.href=href}
     }

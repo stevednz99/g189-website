@@ -258,3 +258,7 @@ p{margin:0 0 1em}
 .opt p.opt__price{margin-top:auto;padding-top:.6rem;font-family:inherit;font-size:1.9rem;font-weight:800;line-height:1.1;color:#141414!important}
 .opt p.opt__price small{font-size:.9rem;font-weight:600}
 .opt__price + .opt__meta{margin-top:.4rem}
+.opts--4{grid-template-columns:repeat(4,1fr)}
+.opt:not(.opt--main) p.opt__price{color:var(--amber)!important}
+@media (max-width:1100px){.opts--4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.opts--4{grid-template-columns:1fr}}
