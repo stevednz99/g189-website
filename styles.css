@@ -133,6 +133,7 @@ p{margin:0 0 1em}
 .why div{border-top:2px solid var(--amber);padding-top:1rem}
 .why h3{font-size:1.05rem}
 .why p{color:#cfc8bc;font-size:var(--fs-sm);margin:0}
+.why--4{grid-template-columns:repeat(2,1fr);gap:1.5rem 2rem}
 @media (max-width:760px){.why{grid-template-columns:1fr}}
 
 /* steps */
