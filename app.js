@@ -1,6 +1,6 @@
 (function(){
   // Optional form service endpoint (e.g. Formspree). Leave empty to use the email fallback.
-  var FORM_ENDPOINT='';
+  var FORM_ENDPOINT='https://g189-enquiry.g189training.workers.dev';
   var t=document.querySelector('.nav__toggle'),l=document.getElementById('navlinks');
   if(t&&l){
     t.addEventListener('click',function(){var o=l.classList.toggle('open');t.setAttribute('aria-expanded',o)});
@@ -23,7 +23,7 @@
       f.name.setAttribute('aria-invalid',!n);f.email.setAttribute('aria-invalid',!emOk);
       if(!n||!emOk){err.hidden=false;ok.hidden=true;(n?f.email:f.name).focus();return}
       err.hidden=true;
-      var data={name:n,email:em,phone:f.phone.value,company:f.company.value,option:f.option.value,location:f.location.value,people:f.people.value,message:f.message.value,page:location.pathname};
+      var data={_gotcha:(f._gotcha?f._gotcha.value:''),name:n,email:em,phone:f.phone.value,company:f.company.value,option:f.option.value,location:f.location.value,people:f.people.value,message:f.message.value,page:location.pathname};
       if(FORM_ENDPOINT){
         var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending...';
         fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
